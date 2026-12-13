@@ -40,4 +40,4 @@ A fast-paced 2D momentum action-platformer built in **Godot 4.8**, designed arou
 
 1. Clone this repository:
    ```bash
-   git clone [https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git](https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git)
+   git clone [https://github.com/manureis1704-alt/needforwifigamerepository.git](https://github.com/manureis1704-alt/needforwifigamerepository.git)
