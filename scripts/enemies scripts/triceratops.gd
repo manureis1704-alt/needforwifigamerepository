@@ -39,8 +39,6 @@ func _exit_tree() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y = minf(delta * GRAVITY + velocity.y, MAX_GRAVITY)
-
-	# Desliza até parar enquanto toca a animação de morte
 	if is_dead:
 		velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
 		move_and_slide()
@@ -117,8 +115,6 @@ func _shake_hud(strength: float, duration: float) -> void:
 	if hud and hud.has_method("shake_camera"):
 		hud.shake_camera(strength, duration)
 
-# --- REAÇÃO AO TIRO ---
-
 func take_damage(amount: int, knockback: Vector2 = Vector2.ZERO) -> void:
 	var was_dead: bool = is_dead
 	super.take_damage(amount, knockback)
@@ -129,8 +125,6 @@ func take_damage(amount: int, knockback: Vector2 = Vector2.ZERO) -> void:
 			velocity.x = knockback.x * 0.45
 		elif is_instance_valid(target):
 			velocity.x = -signf(target.global_position.x - global_position.x) * 140.0
-
-# --- ATAQUE & DETECÇÃO ---
 
 func _attack_body(body: Node2D) -> void:
 	if is_dead or current_state == State.COOLDOWN:
@@ -177,8 +171,6 @@ func _on_detection_timer_timeout() -> void:
 	target = null
 	if current_state != State.COOLDOWN:
 		current_state = State.IDLE
-
-# --- MORTE COM CRUNCH ---
 
 func die() -> void:
 	if is_dead:

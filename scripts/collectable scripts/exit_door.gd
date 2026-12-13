@@ -53,11 +53,9 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	AudioManager.play_sfx(clear_sfx, -5.0, 1.20, 1.32)
 	
-	# Garante que a porta abra caso o Player chegue rápido demais
 	if not is_open and is_instance_valid(animated_sprite) and animated_sprite.sprite_frames.has_animation("open"):
 		animated_sprite.play("open")
 		
-	# Puxa o Player para o centro da porta
 	var pull_tween: Tween = create_tween()
 	pull_tween.tween_property(body, "global_position", global_position, 0.15)\
 		.set_trans(Tween.TRANS_QUAD)\

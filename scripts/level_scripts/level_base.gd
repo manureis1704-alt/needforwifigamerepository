@@ -54,7 +54,6 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart") and not is_reloading:
 		is_reloading = true
-		# Reseta qualquer trava global antes de recarregar
 		if "is_transitioning" in GameManager:
 			GameManager.is_transitioning = false
 		Engine.time_scale = 1.0
@@ -91,7 +90,6 @@ func _setup_camera_limits() -> void:
 	cam.limit_bottom = int(rect.end.y)
 	cam.limit_smoothed = true
 
-# --- GAME OVER ---
 
 func on_time_expired() -> void:
 	if is_level_over:
@@ -126,7 +124,6 @@ func _on_death_zone_body_entered(body: Node2D) -> void:
 	elif body.is_in_group("enemies") and body.has_method("die"):
 		body.die()
 
-# --- VITÓRIA / TRANSIÇÃO DE FASE ---
 
 func complete_level(override_target: Variant = "") -> void:
 	GameManager.stop_run()

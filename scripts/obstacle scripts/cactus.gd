@@ -6,7 +6,6 @@ extends StaticBody2D
 		spike_count = maxi(1, value)
 		_update_strip()
 
-## Quantos pixels cada repetição entra na anterior
 @export_range(0.0, 128.0, 1.0) var overlap: float = 16.0:
 	set(value):
 		overlap = value
@@ -40,7 +39,6 @@ func _get_damage_area() -> Area2D:
 	return null
 
 func _update_strip() -> void:
-	# Sempre que spike_count for 1 no editor, atualiza a referência com o tamanho atual
 	if Engine.is_editor_hint() and spike_count == 1:
 		_sync_base_sizes()
 	elif _orig_area_size == Vector2.ZERO:
@@ -55,7 +53,6 @@ func _update_strip() -> void:
 			remove_child(child)
 			child.queue_free()
 			
-	# Usa a largura da caixa vermelha (Area2D) como base para o espaçamento
 	var base_w: float = _orig_area_size.x if _orig_area_size.x > 0.0 else 64.0
 	var step_x: float = maxf(4.0, base_w - overlap)
 	var span_x: float = step_x * (spike_count - 1)
@@ -68,14 +65,12 @@ func _update_strip() -> void:
 		clone.position = Vector2(start_x + i * step_x, template.position.y)
 		add_child(clone)
 		
-	# Estica a caixa interna (StaticBody2D) mantendo a altura compacta
 	var body_col: CollisionShape2D = get_node_or_null("CollisionShape2D")
 	if body_col and _orig_body_size != Vector2.ZERO:
 		var new_body_rect: RectangleShape2D = RectangleShape2D.new()
 		new_body_rect.size = Vector2(_orig_body_size.x + span_x, _orig_body_size.y)
 		body_col.shape = new_body_rect
 		
-	# Estica a caixa externa de dano (Area2D) mantendo a altura compacta
 	var area: Area2D = _get_damage_area()
 	if area:
 		var area_col: CollisionShape2D = area.get_node_or_null("CollisionShape2D")

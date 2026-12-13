@@ -15,7 +15,6 @@ var current_state := State.CEILING
 @export var enemy_explosion_damage := 15
 @export var knockback_force := 450.0
 
-# --- SFXs ---
 @export_group("Audio")
 @export var dive_sfx: AudioStream
 @export_range(0.4, 2.5, 0.05) var dive_pitch := 1.0
@@ -213,8 +212,6 @@ func _trigger_impact_flash() -> void:
 	t.tween_property(rect, "color:a", 0.0, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_callback(layer.queue_free)
 
-# --- EXPLOSÃO ---
-
 func die() -> void:
 	explode()
 
@@ -274,8 +271,6 @@ func _disable_all_collisions() -> void:
 	parry_area.set_deferred("monitoring", false)
 	contact_area.set_deferred("monitoring", false)
 	detection_area.set_deferred("monitoring", false)
-
-# --- IA DE MERGULHO ---
 
 func _on_detection_area_body_entered(body: Node2D) -> void:
 	if current_state != State.CEILING or is_dead:

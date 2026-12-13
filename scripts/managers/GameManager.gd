@@ -51,7 +51,6 @@ func transition_to_scene(target_path: String, fade_out: float = 0.2, fade_in: fl
 	_is_transitioning = true
 	_ensure_transition_layer()
 	
-	# 1. Escurece a tela (se já não estiver preta)
 	if _transition_rect.color.a < 1.0 and fade_out > 0.0:
 		var out_tween: Tween = create_tween()
 		out_tween.set_ignore_time_scale(true)
@@ -61,12 +60,10 @@ func transition_to_scene(target_path: String, fade_out: float = 0.2, fade_in: fl
 	else:
 		_transition_rect.color.a = 1.0
 		
-	# 2. Troca a cena ENQUANTO a cortina do Autoload ainda cobre 100% da tela (zero void)
 	Engine.time_scale = 1.0
 	get_tree().change_scene_to_file(target_path)
 	await get_tree().process_frame
 	
-	# 3. Abre a nova fase suavemente
 	var in_tween: Tween = create_tween()
 	in_tween.set_ignore_time_scale(true)
 	in_tween.tween_property(_transition_rect, "color:a", 0.0, fade_in)\

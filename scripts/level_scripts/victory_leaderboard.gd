@@ -18,7 +18,6 @@ extends CanvasLayer
 
 const LOCAL_BOARD_PATH := "user://leaderboard.cfg"
 
-# Nós de UI e Áudio (criados ou reaproveitados automaticamente)
 var title_label: Label
 var status_label: Label
 var name_input: LineEdit
@@ -33,7 +32,6 @@ var is_exiting: bool = false
 func _ready() -> void:
 	Engine.time_scale = 1.0
 	
-	# Para o cronômetro da run e pausa a música das fases
 	if GameManager.has_method("stop_run"):
 		GameManager.stop_run()
 	if AudioManager.has_method("pause_music"):
@@ -49,7 +47,6 @@ func _ready() -> void:
 	
 	name_input.text_submitted.connect(_on_name_submitted)
 	
-	# Aguarda 2 frames para estabilizar a tela antes do fade-in
 	await get_tree().process_frame
 	await get_tree().process_frame
 	
@@ -64,8 +61,17 @@ func _ready() -> void:
 	await _sw_fetch_top10()
 
 func _configure_silent_wolf() -> void:
+	if ResourceLoader.exists("res://secrets.gd"):
+		var secrets: Script = load("res://secrets.gd")
+		var local_key: Variant = secrets.get("SILENTWOLF_API_KEY")
+		var local_id: Variant = secrets.get("SILENTWOLF_GAME_ID")
+		if local_key is String and local_key != "":
+			api_key = local_key
+		if local_id is String and local_id != "":
+			game_id = local_id
+
 	if api_key == "" or game_id == "":
-		push_warning("Preencha api_key e game_id no Inspector de VictoryLeaderboard!")
+		push_warning("Chaves do SilentWolf ausentes — usando ranking local.")
 		return
 		
 	SilentWolf.configure({
@@ -73,10 +79,6 @@ func _configure_silent_wolf() -> void:
 		"game_id": game_id,
 		"log_level": 1
 	})
-
-# ==============================================================================
-# 1. MONTAGEM E POSICIONAMENTO AUTOMÁTICO DA INTERFACE
-# ==============================================================================
 
 func _build_and_position_ui() -> void:
 	var main_vbox := VBoxContainer.new()
@@ -166,10 +168,6 @@ func _apply_font(ctrl: Control) -> void:
 	if custom_font:
 		ctrl.add_theme_font_override("font", custom_font)
 
-# ==============================================================================
-# 2. MÚSICA
-# ==============================================================================
-
 func _setup_audio() -> void:
 	music_player = _get_or_create_node("VictoryMusic", AudioStreamPlayer) as AudioStreamPlayer
 	music_player.bus = "Music" if AudioServer.get_bus_index("Music") != -1 else "Master"
@@ -195,10 +193,6 @@ func _start_victory_music() -> void:
 	music_player.play()
 	var music_tween: Tween = create_tween()
 	music_tween.tween_property(music_player, "volume_db", music_volume_db, 0.6)
-
-# ==============================================================================
-# 3. SILENTWOLF API + FALLBACK LOCAL
-# ==============================================================================
 
 func _on_name_submitted(raw_text: String) -> void:
 	if has_submitted:
@@ -259,7 +253,6 @@ func _sw_fetch_top10() -> void:
 	for i: int in range(items.size()):
 		var item: Dictionary = items[i]
 		var p_name: String = str(item.get("player_name", ""))
-		# absf desinverte o sinal negativo e evita "-00:00.00" se o tempo for 0
 		var real_time: float = absf(float(item.get("score", 0.0)))
 		entries.append({
 			"rank": i + 1,
@@ -268,10 +261,6 @@ func _sw_fetch_top10() -> void:
 		})
 		
 	_populate_rows(entries)
-
-# ==============================================================================
-# 4. RENDERIZAÇÃO DAS LINHAS ALINHADAS DO RANKING
-# ==============================================================================
 
 func _show_loading_message(msg: String) -> void:
 	for child: Node in scores_container.get_children():
@@ -300,15 +289,15 @@ func _populate_rows(entries: Array[Dictionary]) -> void:
 		var row := HBoxContainer.new()
 		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		
-		var row_color := Color("#EFE3C8") # Marfim
+		var row_color := Color("#EFE3C8")
 		if submitted_name != "" and p_name == submitted_name:
-			row_color = Color("#008B5E") # Verde-esmeralda (sua própria run!)
+			row_color = Color("#008B5E")
 		elif rank == 1:
-			row_color = Color("#D4AF37") # Dourado
+			row_color = Color("#D4AF37")
 		elif rank == 2:
-			row_color = Color("#B8BCC4") # Prata
+			row_color = Color("#B8BCC4")
 		elif rank == 3:
-			row_color = Color("#B87333") # Bronze
+			row_color = Color("#B87333")
 			
 		# Coluna 1: Posição
 		var rank_lbl := Label.new()
@@ -319,7 +308,6 @@ func _populate_rows(entries: Array[Dictionary]) -> void:
 		_apply_font(rank_lbl)
 		row.add_child(rank_lbl)
 		
-		# Coluna 2: Nome
 		var name_lbl := Label.new()
 		name_lbl.text = p_name
 		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -329,7 +317,6 @@ func _populate_rows(entries: Array[Dictionary]) -> void:
 		_apply_font(name_lbl)
 		row.add_child(name_lbl)
 		
-		# Coluna 3: Tempo alinhado à direita
 		var time_lbl := Label.new()
 		time_lbl.text = _format_time(time_val)
 		time_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -340,10 +327,6 @@ func _populate_rows(entries: Array[Dictionary]) -> void:
 		row.add_child(time_lbl)
 		
 		scores_container.add_child(row)
-
-# ==============================================================================
-# 5. PERSISTÊNCIA LOCAL E SAÍDA PARA O MENU
-# ==============================================================================
 
 func _save_local_score(p_name: String, time_sec: float) -> void:
 	var list: Array[Dictionary] = _load_local_scores()

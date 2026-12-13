@@ -8,7 +8,6 @@ extends CharacterBody2D
 @onready var air_slide_delay_timer: Timer = $AirSlideDelayTimer
 @onready var parry_cooldown_timer: Timer = $ParryCooldownTimer
 
-# --- PARTÍCULAS ---
 @onready var run_trail: CPUParticles2D = $RunTrail
 @onready var momentum_particles: CPUParticles2D = get_node_or_null("MomentumParticles")
 
@@ -68,14 +67,12 @@ var dead := false
 var parry_targets: Array[Node2D] = []
 var can_parry := true
 
-# --- SQUASH & STRETCH ---
 var base_sprite_scale := Vector2.ONE
 var squash_tween: Tween
 var was_on_floor := false
 var last_wall_normal := Vector2.ZERO
 var max_fall_speed := 0.0
 
-# --- SFXs ---
 @export_group("Audio")
 @export var jump_sfx: AudioStream
 @export var land_sfx: AudioStream
@@ -269,7 +266,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	# Detecta quando o WallBounce acabou de ser gasto para iniciar o timer curto
 	if not can_wall_bounce and was_can_wall_bounce:
 		wall_bounce_reset_timer = WALL_BOUNCE_COOLDOWN
 	was_can_wall_bounce = can_wall_bounce
@@ -285,7 +281,6 @@ func _physics_process(delta: float) -> void:
 		coyote_timer = maxf(coyote_timer - delta, 0.0)
 		var detected_normal := detect_wall_normal()
 		
-		# Se encostou na parede OPOSTA, libera o wallbounce na hora sem esperar timer
 		if not can_wall_bounce:
 			wall_bounce_reset_timer = maxf(wall_bounce_reset_timer - delta, 0.0)
 			var hit_opposite_wall := detected_normal != Vector2.ZERO and detected_normal != last_wall_normal
@@ -306,7 +301,6 @@ func _physics_process(delta: float) -> void:
 	wall_jump_buffer_timer = maxf(wall_jump_buffer_timer - delta, 0.0)
 	prev_jump_buffer = jump_buffer_timer
 
-# --- HELPERS DO WALLBOUNCE ---
 
 func detect_wall_normal() -> Vector2:
 	if is_on_floor():
@@ -356,7 +350,6 @@ func trigger_wall_bounce_feedback() -> void:
 	AudioManager.play_sfx(jump_sfx, 1.0, jump_pitch - 0.12, jump_pitch + 0.12, 0.22)
 	max_fall_speed = 0.0
 
-# --- FEEDBACK VISUAL E ÁUDIO ---
 
 func _update_squash_and_tilt(delta: float, jumped_buffer: bool) -> void:
 	var is_wall_bouncing: bool = state_machine.current_state == state_machine.states.get("WallBounce")

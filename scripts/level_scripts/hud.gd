@@ -92,7 +92,6 @@ func update_clock(delta: float = 0.0, snap: bool = false) -> void:
 	if snap:
 		clock_arrow.rotation_degrees = target_angle
 	else:
-		# 180°/s acompanha a contagem normal (4.5°/s) sem atraso e suaviza os bônus de tempo
 		clock_arrow.rotation_degrees = move_toward(clock_arrow.rotation_degrees, target_angle, 180.0 * delta)
 
 func _process(delta: float) -> void:

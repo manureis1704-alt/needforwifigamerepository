@@ -2,13 +2,11 @@ extends StaticBody2D
 
 @onready var solid_collider: CollisionShape2D = $SolidCollider
 @onready var slide_detector: Area2D = $SlideDetector
-# @onready var sprite: CanvasItem = $Sprite2D
 @onready var particles: CPUParticles2D = $CPUParticles2D
 
 var is_broken := false
 
 func _ready() -> void:
-	# Roda antes do Player no loop de física para desligar a parede antes do impacto
 	process_physics_priority = -10
 
 func _physics_process(delta: float) -> void:
@@ -45,9 +43,7 @@ func shatter() -> void:
 	
 	solid_collider.set_deferred("disabled", true)
 	slide_detector.set_deferred("monitoring", false)
-	# sprite.visible = false
 	
-	# SFX TIME
 	particles.emitting = true
 	
 	await get_tree().create_timer(particles.lifetime + 0.1).timeout

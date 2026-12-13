@@ -10,8 +10,6 @@ script = ExtResource("1_cdrp4")
 main_menu_path = "uid://denk2v381eq3h"
 victory_music = ExtResource("2_8hqx7")
 submit_sfx = ExtResource("3_2ufcp")
-api_key = "KgZCFbXofM9l9wpgpjHM4aOHAqcgYLFd4P6Ym89b"
-game_id = "needforwifi"
 custom_font = ExtResource("4_3sm57")
 
 [node name="TitleLabel" type="Label" parent="." unique_id=464284816]

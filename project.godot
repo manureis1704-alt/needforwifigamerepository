@@ -23,7 +23,6 @@ buses/default_bus_layout="uid://d0ssr5eocr6in"
 
 GameManager="*uid://bn7l5t221v6cq"
 AudioManager="*uid://hr1td6qm61k2"
-LeaderboardManager="*uid://dkv0rp00rddta"
 SilentWolf="*uid://j56tnd01yujo"
 
 [display]
