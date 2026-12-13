@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dnvq50girsdgi"
+path="res://.godot/imported/son_duquotidient-rembobinage-cassette-audio-391096 (1).mp3-2213b889a261b2a50ff2e69201d95278.mp3str"
+
+[deps]
+
+source_file="res://sounds/sfxs/son_duquotidient-rembobinage-cassette-audio-391096 (1).mp3"
+dest_files=["res://.godot/imported/son_duquotidient-rembobinage-cassette-audio-391096 (1).mp3-2213b889a261b2a50ff2e69201d95278.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

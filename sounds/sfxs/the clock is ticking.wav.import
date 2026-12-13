@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dx0xi73xmqw3g"
+path="res://.godot/imported/the clock is ticking.wav-6cffeb6e2c795ffc7e9c941a492d5316.sample"
+
+[deps]
+
+source_file="res://sounds/sfxs/the clock is ticking.wav"
+dest_files=["res://.godot/imported/the clock is ticking.wav-6cffeb6e2c795ffc7e9c941a492d5316.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=true
+edit/normalize=true
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

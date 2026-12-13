@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cwt2sbylwx6qh"]
+
+[ext_resource type="PackedScene" uid="uid://btc02afo8mkpv" path="res://scenes/player.tscn" id="1_2rr2g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
+size = Vector2(2880, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(98, 183)
+
+[node name="GameTest" type="Node2D" unique_id=1720955686]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=714130729]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=39674097]
+position = Vector2(385, 494)
+shape = SubResource("RectangleShape2D_3vyb7")
+
+[node name="Player" parent="." unique_id=148598063 instance=ExtResource("1_2rr2g")]
+MAX_SPEED = 600.0
+WALL_JUMP_FORCE = 400.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=248937023]
+position = Vector2(832, 463)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2025103639]
+position = Vector2(-9, -51.5)
+shape = SubResource("RectangleShape2D_g4v7s")

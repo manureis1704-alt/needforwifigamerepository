@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dhppunci0v3yd"]
+
+[ext_resource type="Script" uid="uid://cmv0koyt1y77c" path="res://scripts/obstacle scripts/cactus.gd" id="1_5hpw1"]
+[ext_resource type="Texture2D" uid="uid://c4fr1a8dc0d0o" path="res://graphics/obstacles/cactus/cactus.png" id="2_11q73"]
+[ext_resource type="Texture2D" uid="uid://023pc81h6erh" path="res://graphics/obstacles/cactus/cactus2.png" id="3_2tmqi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11q73"]
+size = Vector2(12, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2tmqi"]
+size = Vector2(14, 5.5)
+
+[node name="cactus" type="StaticBody2D" unique_id=1517501233]
+scale = Vector2(6, 4)
+collision_mask = 2
+script = ExtResource("1_5hpw1")
+overlap = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=289602179]
+visible = false
+shape = SubResource("RectangleShape2D_11q73")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1615273602]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1041767235]
+position = Vector2(0, 0.5000001)
+shape = SubResource("RectangleShape2D_2tmqi")
+debug_color = Color(1, 0, 0.099999905, 0.35686275)
+
+[node name="SpikeUnit" type="Node2D" parent="." unique_id=1485346336]
+
+[node name="Sprite2D" type="Sprite2D" parent="SpikeUnit" unique_id=246952798]
+texture_repeat = 2
+rotation = 2.6179938
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_11q73")
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Sprite2D2" type="Sprite2D" parent="SpikeUnit" unique_id=1978095551]
+texture_repeat = 2
+rotation = 0.52359873
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_2tmqi")
+region_rect = Rect2(0, 0, 16, 16)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

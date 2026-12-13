@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cylrs67c6aw5x"
+path="res://.godot/imported/Star Game(sem nome ainda) - PurpleDESV.ogg-2caa2620dbc14a284262669efb709327.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/musics/Star Game(sem nome ainda) - PurpleDESV.ogg"
+dest_files=["res://.godot/imported/Star Game(sem nome ainda) - PurpleDESV.ogg-2caa2620dbc14a284262669efb709327.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

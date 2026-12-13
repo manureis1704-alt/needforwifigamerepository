@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ciee5ir6l6d84"]
+
+[ext_resource type="Script" uid="uid://dtm6frhhdod8y" path="res://scripts/obstacle scripts/breakable_glass.gd" id="1_t5wun"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0c643"]
+size = Vector2(8, 136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(79, 145)
+
+[node name="BreakableGlass" type="StaticBody2D" unique_id=167954475]
+collision_mask = 42
+script = ExtResource("1_t5wun")
+
+[node name="SolidCollider" type="CollisionShape2D" parent="." unique_id=1529708077]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_0c643")
+debug_color = Color(0.76, 0.76, 0.76, 0.41960785)
+
+[node name="SlideDetector" type="Area2D" parent="." unique_id=1658074742]
+collision_mask = 34
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlideDetector" unique_id=542016085]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0.83560723, 0.36541614, 0.30211973, 0.09803922)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1948447459]
+emitting = false
+amount = 18
+lifetime = 0.45
+direction = Vector2(0, -0.5)
+spread = 180.0
+gravity = Vector2(0, 1000)
+initial_velocity_min = 120.0
+initial_velocity_max = 280.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.7592295, 0.81573844, 0.99999946, 1)

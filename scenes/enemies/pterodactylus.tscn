@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://dybmvla5qsnqy"]
+
+[ext_resource type="Script" uid="uid://kkpe08axeoew" path="res://scripts/enemies scripts/pterodactylus.gd" id="1_ft63r"]
+[ext_resource type="Texture2D" uid="uid://bfqkgi6wra5pu" path="res://graphics/enemies/pterodactylus spritesheet.png" id="2_kumbp"]
+[ext_resource type="AudioStream" uid="uid://n6w86d2ffwkh" path="res://sounds/sfxs/jump_slide.wav" id="2_vpm32"]
+[ext_resource type="Texture2D" uid="uid://caw1sc2q27143" path="res://graphics/enemies/explosion.png" id="3_1i7bn"]
+[ext_resource type="AudioStream" uid="uid://bdd5h2ge6ylic" path="res://sounds/sfxs/explosion_sfx.wav" id="3_3f4xo"]
+[ext_resource type="AudioStream" uid="uid://dttujgi2gxdty" path="res://sounds/sfxs/parry_sfx.wav" id="3_r3ggk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1i7bn"]
+atlas = ExtResource("2_kumbp")
+region = Rect2(0, 190, 236, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pehxf"]
+atlas = ExtResource("2_kumbp")
+region = Rect2(236, 190, 236, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpm32"]
+atlas = ExtResource("2_kumbp")
+region = Rect2(0, 380, 236, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3f4xo"]
+atlas = ExtResource("2_kumbp")
+region = Rect2(0, 0, 236, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3ggk"]
+atlas = ExtResource("2_kumbp")
+region = Rect2(236, 380, 236, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgeti"]
+atlas = ExtResource("2_kumbp")
+region = Rect2(236, 0, 236, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfnrk"]
+atlas = ExtResource("2_kumbp")
+region = Rect2(472, 0, 236, 190)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1xlfd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1i7bn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pehxf")
+}],
+"loop": 1,
+"name": &"chase",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpm32")
+}],
+"loop": 0,
+"name": &"died",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3f4xo")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3ggk")
+}],
+"loop": 0,
+"name": &"parry_died",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgeti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfnrk")
+}],
+"loop": 1,
+"name": &"telegraph",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(73, 354)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+radius = 77.56297
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 23.194826
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
+radius = 81.22192
+
+[node name="Pterodactylus" type="CharacterBody2D" unique_id=1924416591 groups=["enemies"]]
+collision_layer = 8
+script = ExtResource("1_ft63r")
+dive_speed = 650.0
+dive_sfx = ExtResource("2_vpm32")
+dive_pitch = 1.7999999999999998
+parry_sfx = ExtResource("3_r3ggk")
+explode_sfx = ExtResource("3_3f4xo")
+max_hp = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2099133575]
+rotation = 3.1415927
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_1xlfd")
+animation = &"parry_died"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371148096]
+visible = false
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_g4v7s")
+disabled = true
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=449061226]
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1549220352]
+position = Vector2(-1.5, 94)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="ParryArea" type="Area2D" parent="." unique_id=34229100]
+visible = false
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParryArea" unique_id=1707827103]
+scale = Vector2(1.6, 1.6)
+shape = SubResource("CircleShape2D_yf5fn")
+debug_color = Color(0, 1, 0.3166666, 0.41960785)
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=1299786446]
+scale = Vector2(0.8, 0.8)
+collision_layer = 128
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=1925437637]
+shape = SubResource("CircleShape2D_g4v7s")
+debug_color = Color(1, 0, 0.0666666, 0.41960785)
+
+[node name="ExplosionArea" type="Area2D" parent="." unique_id=41719371]
+visible = false
+collision_layer = 128
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea" unique_id=1365248899]
+shape = SubResource("CircleShape2D_57qmd")
+
+[node name="Timers" type="Node" parent="." unique_id=1379283000]
+
+[node name="InvulnerabilityTimer" type="Timer" parent="Timers" unique_id=969950582]
+wait_time = 0.05
+one_shot = true
+
+[node name="TelegraphTimer" type="Timer" parent="Timers" unique_id=1812377161]
+wait_time = 0.35
+one_shot = true
+
+[node name="ExplosionSprite" type="Sprite2D" parent="." unique_id=1755836904]
+visible = false
+position = Vector2(0, -8)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("3_1i7bn")

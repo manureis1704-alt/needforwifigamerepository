@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://b8i0teuu3ddwb"]
+
+[ext_resource type="Texture2D" uid="uid://c75plwsua061a" path="res://graphics/HUD/HP HUD/HP_HUD_3.png" id="1_5ysmq"]
+[ext_resource type="Script" uid="uid://biyg1p4year3o" path="res://scripts/level_scripts/hud.gd" id="1_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://biimjq5vk38l" path="res://graphics/HUD/SPEED HUD/SPEED_HUD_0.png" id="2_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://84mm52h31ekw" path="res://graphics/HUD/HP HUD/HP_HUD_0.png" id="2_eld54"]
+[ext_resource type="Texture2D" uid="uid://co80kytsgk5aw" path="res://graphics/HUD/HP HUD/HP_HUD_1.png" id="3_3swnk"]
+[ext_resource type="Texture2D" uid="uid://b2p7dkvp3tk3e" path="res://graphics/HUD/AMMO HUD/AMMO_HUD_3.png" id="3_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://oprqkh60dso" path="res://graphics/HUD/HP HUD/HP_HUD_2.png" id="4_qkknv"]
+[ext_resource type="Texture2D" uid="uid://ccmhk6heobbnf" path="res://graphics/HUD/SPEED HUD/SPEED_HUD_1.png" id="7_uxdf7"]
+[ext_resource type="Texture2D" uid="uid://cqldjcfcura65" path="res://graphics/HUD/SPEED HUD/SPEED_HUD_2.png" id="8_5357l"]
+[ext_resource type="Texture2D" uid="uid://cyw3fyc2f71jv" path="res://graphics/HUD/SPEED HUD/SPEED_HUD_3.png" id="9_iypfu"]
+[ext_resource type="Texture2D" uid="uid://c5lx07t5r78" path="res://graphics/HUD/SPEED HUD/SPEED_HUD_4.png" id="10_qpprf"]
+[ext_resource type="Texture2D" uid="uid://fddjtj5yrh1d" path="res://graphics/HUD/AMMO HUD/AMMO_HUD_0.png" id="11_3xg78"]
+[ext_resource type="Texture2D" uid="uid://dj5lory00ucn6" path="res://graphics/HUD/AMMO HUD/AMMO_HUD_1.png" id="12_48y67"]
+[ext_resource type="Texture2D" uid="uid://d26poxcgddpry" path="res://graphics/HUD/AMMO HUD/AMMO_HUD_2.png" id="13_084dp"]
+[ext_resource type="AudioStream" uid="uid://dx0xi73xmqw3g" path="res://sounds/sfxs/the clock is ticking.wav" id="15_jjjd2"]
+[ext_resource type="FontFile" uid="uid://bxn33xdvw8kdg" path="res://fonts/m5x7.ttf" id="15_nsgyl"]
+[ext_resource type="Texture2D" uid="uid://be0u414fjri8w" path="res://graphics/HUD/CLOCK HUD/clock hud.png" id="15_qkknv"]
+[ext_resource type="Texture2D" uid="uid://dx3qufvnr5lby" path="res://graphics/HUD/CLOCK HUD/clock pointer hud.png" id="16_uxdf7"]
+
+[sub_resource type="Gradient" id="Gradient_eld54"]
+colors = PackedColorArray(1, 1, 1, 0, 0.8788431, 0.14532483, 0.08599617, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
+gradient = SubResource("Gradient_eld54")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+metadata/_snap_enabled = true
+metadata/_snap_count = 2
+
+[node name="HUD" type="CanvasLayer" unique_id=1908212911]
+script = ExtResource("1_6fi6k")
+health_textures = Array[Texture2D]([ExtResource("2_eld54"), ExtResource("3_3swnk"), ExtResource("4_qkknv"), ExtResource("1_5ysmq")])
+speed_textures = Array[Texture2D]([ExtResource("2_6fi6k"), ExtResource("7_uxdf7"), ExtResource("8_5357l"), ExtResource("9_iypfu"), ExtResource("10_qpprf")])
+current_ammo_textures = Array[Texture2D]([ExtResource("11_3xg78"), ExtResource("12_48y67"), ExtResource("13_084dp"), ExtResource("3_uo2fv")])
+tick_sfx = ExtResource("15_jjjd2")
+low_time_pitch = 1.75
+
+[node name="Control" type="Control" parent="." unique_id=383467909]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Health" type="TextureRect" parent="Control" unique_id=2127070363]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_5ysmq")
+
+[node name="Speed" type="TextureRect" parent="Control" unique_id=1754223471]
+layout_mode = 1
+offset_top = 72.0
+offset_right = 1280.0
+offset_bottom = 792.0
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_6fi6k")
+
+[node name="Current_Ammo" type="TextureRect" parent="Control" unique_id=2110878829]
+layout_mode = 1
+offset_left = 262.0
+offset_top = 480.0
+offset_right = 414.0
+offset_bottom = 779.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_uo2fv")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1059629905]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.28815925, 3.2789075e-07, 6.016344e-08, 0)
+
+[node name="MagsLabel" type="Label" parent="Control" unique_id=1825430482]
+layout_mode = 1
+offset_left = 357.0
+offset_top = 468.0
+offset_right = 405.0
+offset_bottom = 524.0
+theme_override_fonts/font = ExtResource("15_nsgyl")
+theme_override_font_sizes/font_size = 60
+text = "4"
+
+[node name="TensionOverlay" type="TextureRect" parent="Control" unique_id=1427180796]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_g4v7s")
+
+[node name="Clock" type="TextureRect" parent="Control" unique_id=2030997021]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -242.0
+offset_top = -262.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("15_qkknv")
+
+[node name="Arrow" type="TextureRect" parent="Control" unique_id=1877764845]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -68.0
+offset_top = -127.0
+offset_right = -21.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(23.5, 87)
+texture = ExtResource("16_uxdf7")

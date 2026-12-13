@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://puhm84fl66o1"]
+
+[ext_resource type="Script" uid="uid://emj33mq0gujk" path="res://scripts/gun scripts/shotgun.gd" id="1_ecy6k"]
+[ext_resource type="PackedScene" uid="uid://sir3g2iss4o4" path="res://scenes/guns/shotgun_projectile.tscn" id="2_a08op"]
+[ext_resource type="Texture2D" uid="uid://ccvupa61wdmke" path="res://graphics/weapons/shotgun.png" id="2_ykhy1"]
+[ext_resource type="AudioStream" uid="uid://cssuo2bwejvty" path="res://sounds/sfxs/shotgun.wav" id="3_1dlnc"]
+[ext_resource type="AudioStream" uid="uid://bfv0mv18xqkhs" path="res://sounds/sfxs/failed_shoot.wav" id="4_qp6la"]
+[ext_resource type="AudioStream" uid="uid://d0di51b5r60u7" path="res://sounds/sfxs/reload_weapon.mp3" id="5_6nggv"]
+
+[node name="Shotgun" type="Node2D" unique_id=1395614296]
+script = ExtResource("1_ecy6k")
+PROJECTILE_SCENE = ExtResource("2_a08op")
+shoot_sfx = ExtResource("3_1dlnc")
+empty_sfx = ExtResource("4_qp6la")
+reload_sfx = ExtResource("5_6nggv")
+shoot_pitch = 0.7
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=708605282]
+position = Vector2(30, 0)
+texture = ExtResource("2_ykhy1")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=689909672]
+position = Vector2(30, -3)
+
+[node name="Timer" type="Timer" parent="." unique_id=929783860]
+wait_time = 0.8
+
+[node name="MuzzleFlash" type="CPUParticles2D" parent="." unique_id=1105939597]
+position = Vector2(49, -3)
+emitting = false
+amount = 12
+lifetime = 0.12
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_max = 2.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

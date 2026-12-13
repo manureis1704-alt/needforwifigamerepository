@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b1bxmwu6oyjcr"
+path="res://.godot/imported/Seu wifi caiu. - GuiadoLarp feat Maré do Larp.ogg-f2ff4acc75baa72841d5bdd6d4b29496.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/musics/Seu wifi caiu. - GuiadoLarp feat Maré do Larp.ogg"
+dest_files=["res://.godot/imported/Seu wifi caiu. - GuiadoLarp feat Maré do Larp.ogg-f2ff4acc75baa72841d5bdd6d4b29496.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

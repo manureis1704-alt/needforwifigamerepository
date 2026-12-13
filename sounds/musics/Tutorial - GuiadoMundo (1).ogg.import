@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://iuoj1ntu4x54"
+path="res://.godot/imported/Tutorial - GuiadoMundo (1).ogg-19cca82bd7c9c8540f54fa9780114174.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/musics/Tutorial - GuiadoMundo (1).ogg"
+dest_files=["res://.godot/imported/Tutorial - GuiadoMundo (1).ogg-19cca82bd7c9c8540f54fa9780114174.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ouh847li78i6"]
+
+[ext_resource type="Script" uid="uid://b1lv6o4u55mj2" path="res://scripts/level_scripts/victory_leaderboard.gd" id="1_cdrp4"]
+[ext_resource type="AudioStream" uid="uid://iuoj1ntu4x54" path="res://sounds/musics/Tutorial - GuiadoMundo (1).ogg" id="2_8hqx7"]
+[ext_resource type="AudioStream" uid="uid://dxk367ciyolop" path="res://sounds/sfxs/mixkit-correct-answer-reward-952.wav" id="3_2ufcp"]
+[ext_resource type="FontFile" uid="uid://bxn33xdvw8kdg" path="res://fonts/m5x7.ttf" id="4_3sm57"]
+
+[node name="VictoryLeaderboard" type="CanvasLayer" unique_id=424200020]
+script = ExtResource("1_cdrp4")
+main_menu_path = "uid://denk2v381eq3h"
+victory_music = ExtResource("2_8hqx7")
+submit_sfx = ExtResource("3_2ufcp")
+api_key = "KgZCFbXofM9l9wpgpjHM4aOHAqcgYLFd4P6Ym89b"
+game_id = "needforwifi"
+custom_font = ExtResource("4_3sm57")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=464284816]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("4_3sm57")
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1756467336]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("4_3sm57")
+
+[node name="NameInput" type="LineEdit" parent="." unique_id=1516547634]
+offset_right = 68.5
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("4_3sm57")
+
+[node name="ScoresContainer" type="VBoxContainer" parent="." unique_id=1839313936]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=1958003489]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="VictoryMusic" type="AudioStreamPlayer" parent="." unique_id=1693552924]

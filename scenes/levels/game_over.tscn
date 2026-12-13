@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://depq2l734g1ab"]
+
+[ext_resource type="Script" uid="uid://cvqfyilgi7urw" path="res://scripts/level_scripts/game_over.gd" id="1_qy7gw"]
+[ext_resource type="AudioStream" uid="uid://dnvq50girsdgi" path="res://sounds/sfxs/son_duquotidient-rembobinage-cassette-audio-391096 (1).mp3" id="2_gdwfc"]
+[ext_resource type="Texture2D" uid="uid://c5r451g0vco65" path="res://graphics/HUD/GAMEOVER HUD/gameover.png" id="2_lw2kh"]
+[ext_resource type="AudioStream" uid="uid://b7011vkmd00q2" path="res://sounds/sfxs/lepipas.wav" id="2_trggy"]
+[ext_resource type="Texture2D" uid="uid://cpkxlbf8yprjl" path="res://graphics/HUD/GAMEOVER HUD/gameovertext.png" id="3_gdwfc"]
+[ext_resource type="AudioStream" uid="uid://b1bxmwu6oyjcr" path="res://sounds/musics/Seu wifi caiu. - GuiadoLarp feat Maré do Larp.ogg" id="6_trggy"]
+
+[node name="Game Over" type="CanvasLayer" unique_id=695150897]
+script = ExtResource("1_qy7gw")
+game_over_sfx = ExtResource("2_trggy")
+retry_sfx = ExtResource("2_gdwfc")
+
+[node name="Timer" type="Timer" parent="." unique_id=1916981331]
+wait_time = 2.0
+one_shot = true
+
+[node name="GameOverMusic" type="AudioStreamPlayer" parent="." unique_id=1202859696]
+stream = ExtResource("6_trggy")
+autoplay = true
+parameters/looping = true
+
+[node name="Control" type="Control" parent="." unique_id=1747375746]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=413325965]
+layout_mode = 1
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("2_lw2kh")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Control" unique_id=437722332]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 402.0
+offset_right = 838.0
+offset_bottom = 356.0
+grow_horizontal = 2
+texture = ExtResource("3_gdwfc")
+
+[node name="Label2" type="Label" parent="Control" unique_id=1839881558]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 347.0
+offset_top = 466.0
+offset_right = 893.0
+offset_bottom = 535.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "Press SPACEBAR to try again"
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1907088048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03333332, 0, 0.08, 1)

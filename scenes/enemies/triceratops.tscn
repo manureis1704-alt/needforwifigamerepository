@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://cxlyx0wrengsl"]
+
+[ext_resource type="Script" uid="uid://c75clj52dbu3o" path="res://scripts/enemies scripts/triceratops.gd" id="1_ix5vk"]
+[ext_resource type="Texture2D" uid="uid://cwf8kqyqxx2yy" path="res://graphics/enemies/triceratops spritesheet.png" id="2_83pcp"]
+[ext_resource type="AudioStream" uid="uid://xunfw3bjigvh" path="res://sounds/sfxs/walking.wav" id="2_87nfa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87nfa"]
+atlas = ExtResource("2_83pcp")
+region = Rect2(0, 181, 243, 181)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fl7v"]
+atlas = ExtResource("2_83pcp")
+region = Rect2(243, 181, 243, 181)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbxch"]
+atlas = ExtResource("2_83pcp")
+region = Rect2(486, 181, 243, 181)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83pcp"]
+atlas = ExtResource("2_83pcp")
+region = Rect2(0, 362, 243, 181)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71sjn"]
+atlas = ExtResource("2_83pcp")
+region = Rect2(243, 0, 243, 181)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bap0w"]
+atlas = ExtResource("2_83pcp")
+region = Rect2(0, 0, 243, 181)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_83pcp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87nfa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fl7v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fbxch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fl7v")
+}],
+"loop": 1,
+"name": &"chase",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83pcp")
+}],
+"loop": 0,
+"name": &"died",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71sjn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bap0w")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_87nfa"]
+radius = 13.749999
+height = 34.999996
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ix5vk"]
+radius = 208.21
+height = 727.72
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(28.333332, 25.833332)
+
+[node name="Triceratops" type="CharacterBody2D" unique_id=1850396087 groups=["enemies"]]
+collision_layer = 8
+collision_mask = 25
+script = ExtResource("1_ix5vk")
+step_sfx = ExtResource("2_87nfa")
+max_hp = 5
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1769476179]
+position = Vector2(0, -5)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_83pcp")
+animation = &"idle"
+frame = 1
+frame_progress = 1.0
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1114603611]
+position = Vector2(0, 0.34999925)
+scale = Vector2(0.8, 0.8)
+shape = SubResource("CapsuleShape2D_87nfa")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=2079075767]
+visible = false
+rotation = 1.5707964
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1050237271]
+shape = SubResource("CapsuleShape2D_ix5vk")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1594049747]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1747287484]
+visible = false
+position = Vector2(-1.0000001, -3.5)
+scale = Vector2(1.2, 1.2)
+shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0.94, 0, 0.015666427, 0.41960785)
+
+[node name="FlipPivot" type="Node2D" parent="." unique_id=970059592]
+
+[node name="FloorRay" type="RayCast2D" parent="FlipPivot" unique_id=1763505577]
+position = Vector2(-30, 0)
+target_position = Vector2(0, 34)
+
+[node name="WallRay" type="RayCast2D" parent="FlipPivot" unique_id=1646360769]
+target_position = Vector2(-35, 0)
+
+[node name="Timers" type="Node" parent="." unique_id=776444043]
+
+[node name="DetectionTimer" type="Timer" parent="Timers" unique_id=86800930]
+one_shot = true
+
+[node name="InvulnerabilityTimer" type="Timer" parent="Timers" unique_id=523091109]
+wait_time = 0.05
+one_shot = true
+
+[node name="CooldownTimer" type="Timer" parent="Timers" unique_id=258603991]
+wait_time = 0.08
+one_shot = true
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="timeout" from="Timers/DetectionTimer" to="." method="_on_detection_timer_timeout"]
+[connection signal="timeout" from="Timers/CooldownTimer" to="." method="_on_cooldown_timer_timeout"]

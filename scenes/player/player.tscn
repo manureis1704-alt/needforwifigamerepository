@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://btc02afo8mkpv"]
+
+[ext_resource type="Script" uid="uid://esgycrc7c1ul" path="res://scripts/player_script/state_machine/player2.gd" id="1_5gtgg"]
+[ext_resource type="Script" uid="uid://dg34kt6bbekrm" path="res://scripts/player_script/state_machine/state_machine.gd" id="2_h17s1"]
+[ext_resource type="AudioStream" uid="uid://bis2fqlax254b" path="res://sounds/sfxs/universfield-game-character-fall-131797.mp3" id="2_je7p5"]
+[ext_resource type="AudioStream" uid="uid://n6w86d2ffwkh" path="res://sounds/sfxs/jump_slide.wav" id="2_ugbui"]
+[ext_resource type="AudioStream" uid="uid://bdlfdr153eqsi" path="res://sounds/sfxs/died.mp3" id="3_fm80t"]
+[ext_resource type="AudioStream" uid="uid://xunfw3bjigvh" path="res://sounds/sfxs/walking.wav" id="3_gx1jg"]
+[ext_resource type="Script" uid="uid://c7julk7od2cv5" path="res://scripts/player_script/state_machine/grounded.gd" id="3_je7p5"]
+[ext_resource type="Script" uid="uid://2lixrfw1vy76" path="res://scripts/player_script/state_machine/airborne.gd" id="4_fm80t"]
+[ext_resource type="AudioStream" uid="uid://qn6aiymqc1dt" path="res://sounds/sfxs/damage.wav" id="4_ugbui"]
+[ext_resource type="Script" uid="uid://dbsi5pkmafab0" path="res://scripts/player_script/state_machine/ground_slide.gd" id="5_gx1jg"]
+[ext_resource type="Script" uid="uid://bpeom73iyavg3" path="res://scripts/player_script/state_machine/air_slide.gd" id="6_ugbui"]
+[ext_resource type="Script" uid="uid://dxuiv2tpp4ymt" path="res://scripts/player_script/state_machine/wall_bounce.gd" id="7_fcs02"]
+[ext_resource type="Texture2D" uid="uid://dc7v1i4xjd7ax" path="res://graphics/player/player_spritesheet.png" id="8_myrg7"]
+[ext_resource type="PackedScene" uid="uid://puhm84fl66o1" path="res://scenes/guns/shotgun.tscn" id="9_kvlxm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u8vuu"]
+height = 32.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(442, 350, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(0, 0, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(221, 352, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(0, 352, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(0, 527, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(663, 525, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(442, 528, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(221, 527, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(0, 177, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(221, 177, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(0, 703, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(221, 703, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(0, 0, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a38lo"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(221, 0, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ni07"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(442, 0, 221, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l71n6"]
+atlas = ExtResource("8_myrg7")
+region = Rect2(663, 0, 221, 175)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ls1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oprun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ej7")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfm1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fulsm")
+}],
+"loop": 0,
+"name": &"slide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60mlk")
+}],
+"loop": 0,
+"name": &"turn",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4ail")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a38lo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ni07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l71n6")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve" id="Curve_1xlfd"]
+_data = [Vector2(0.0058479607, 1), 0.0, 0.0, 0, 0, Vector2(0.99415207, 0.022471905), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ugbui"]
+_limits = [0.75, 1.25, 0.0, 1.0]
+_data = [Vector2(0, 0.7522124), 0.0, 0.0, 0, 0, Vector2(1, 1.25), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_6761a"]
+colors = PackedColorArray(1, 1, 1, 0.6627451, 1, 1, 1, 0)
+
+[node name="Player" type="CharacterBody2D" unique_id=148598063 groups=["player"]]
+collision_layer = 2
+collision_mask = 29
+script = ExtResource("1_5gtgg")
+ACCELERATION = 1200.0
+FRICTION = 5000.0
+MAX_SPEED = 500.0
+MAX_SPEED_CAP = 1200.0
+AIR_ACCELERATION = 800.0
+SLIDE_SPEED = 200.0
+GRAVITY = 1000.0
+MAX_GRAVITY = 1800.0
+JUMP_FORCE = 350.0
+WALL_JUMP_SPEED = 300.0
+WALL_JUMP_FORCE = 380.0
+COYOTE_TIME = 12.0
+JUMP_BUFFER_TIME = 0.25
+WALL_JUMP_BUFFER_TIME = 0.12
+jump_sfx = ExtResource("2_ugbui")
+land_sfx = ExtResource("2_je7p5")
+footstep_sfx = ExtResource("3_gx1jg")
+slide_sfx = ExtResource("2_ugbui")
+hurt_sfx = ExtResource("4_ugbui")
+death_sfx = ExtResource("3_fm80t")
+
+[node name="StandingCollision" type="CollisionShape2D" parent="." unique_id=468547603]
+shape = SubResource("CapsuleShape2D_u8vuu")
+
+[node name="SlideCollision" type="CollisionShape2D" parent="." unique_id=139602902]
+scale = Vector2(1.4, 0.5)
+shape = SubResource("CapsuleShape2D_u8vuu")
+
+[node name="State_Machine" type="Node" parent="." unique_id=1418206209]
+script = ExtResource("2_h17s1")
+
+[node name="Grounded" type="Node" parent="State_Machine" unique_id=1823197271]
+script = ExtResource("3_je7p5")
+
+[node name="Airborne" type="Node" parent="State_Machine" unique_id=48297453]
+script = ExtResource("4_fm80t")
+
+[node name="Ground_Slide" type="Node" parent="State_Machine" unique_id=530119112]
+script = ExtResource("5_gx1jg")
+
+[node name="Air_Slide" type="Node" parent="State_Machine" unique_id=1705405262]
+script = ExtResource("6_ugbui")
+
+[node name="Wall_Bounce" type="Node" parent="State_Machine" unique_id=1138668474]
+script = ExtResource("7_fcs02")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1905847133]
+position = Vector2(77, -19)
+zoom = Vector2(2.2, 2.2)
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1556024717]
+position = Vector2(-22, 16)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"idle"
+centered = false
+offset = Vector2(0, -175)
+
+[node name="Invulnerable_Timer" type="Timer" parent="." unique_id=1484748341]
+one_shot = true
+
+[node name="AirSlideDelayTimer" type="Timer" parent="." unique_id=2023601516]
+wait_time = 0.15
+one_shot = true
+
+[node name="ParryCooldownTimer" type="Timer" parent="." unique_id=522675621]
+wait_time = 0.1
+one_shot = true
+
+[node name="Shotgun" parent="." unique_id=1395614296 instance=ExtResource("9_kvlxm")]
+ORBIT_DISTANCE = 35.0
+
+[node name="RunTrail" type="CPUParticles2D" parent="." unique_id=1224666796]
+position = Vector2(-5, 16)
+emitting = false
+amount = 18
+lifetime = 0.25
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, 40)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_1xlfd")
+color = Color(0.92156863, 0.9019608, 0.8509804, 1)
+
+[node name="MomentumParticles" type="CPUParticles2D" parent="." unique_id=1544518802]
+skew = -1.569051
+lifetime = 0.55
+emission_shape = 1
+emission_sphere_radius = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 15.0
+scale_amount_min = 0.75
+scale_amount_max = 1.25
+scale_amount_curve = SubResource("Curve_ugbui")
+color_ramp = SubResource("Gradient_6761a")
+
+[connection signal="timeout" from="Invulnerable_Timer" to="." method="_on_invulnerable_timer_timeout"]
+[connection signal="timeout" from="AirSlideDelayTimer" to="." method="_on_air_slide_delay_timer_timeout"]

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://denk2v381eq3h"]
+
+[ext_resource type="Texture2D" uid="uid://dl276y0p4qxxf" path="res://graphics/HUD/menu.png" id="1_k3l6u"]
+[ext_resource type="Script" uid="uid://ig0hemsftciw" path="res://scripts/level_scripts/menu.gd" id="1_tmk6g"]
+[ext_resource type="AudioStream" uid="uid://dnvq50girsdgi" path="res://sounds/sfxs/son_duquotidient-rembobinage-cassette-audio-391096 (1).mp3" id="2_oosx4"]
+[ext_resource type="FontFile" uid="uid://bxn33xdvw8kdg" path="res://fonts/m5x7.ttf" id="2_tmk6g"]
+[ext_resource type="AudioStream" uid="uid://b1b6mawffynpw" path="res://sounds/musics/Main Menu - guiadomundo.ogg" id="5_apwh8"]
+
+[node name="Menu" type="CanvasLayer" unique_id=2040515255]
+script = ExtResource("1_tmk6g")
+first_level_path = "uid://mq7tnpf0gjuw"
+start_sfx = ExtResource("2_oosx4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1878186133]
+position = Vector2(640, 360)
+scale = Vector2(1, 0.9230769)
+texture = ExtResource("1_k3l6u")
+
+[node name="Label" type="Label" parent="." unique_id=1515942508]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -222.0
+offset_top = 50.0
+offset_right = 222.0
+offset_bottom = 41.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_tmk6g")
+theme_override_font_sizes/font_size = 50
+text = "PRESS [SPACEBAR] TO PLAY !"
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=1674288006]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=2123481459]
+stream = ExtResource("5_apwh8")
+volume_db = -5.0
