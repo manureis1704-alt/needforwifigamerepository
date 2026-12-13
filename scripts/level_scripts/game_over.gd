@@ -4,7 +4,7 @@ extends CanvasLayer
 @export var retry_sfx: AudioStream
 @onready var game_over_music: AudioStreamPlayer = $GameOverMusic
 
-@onready var title_rect: TextureRect = $Contorl/TextureRect2
+@onready var title_rect: TextureRect = $Control/TextureRect2
 @onready var color_rect: ColorRect = $Control/ColorRect
 @onready var timer: Timer = $Timer
 
